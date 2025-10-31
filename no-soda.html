@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>No Soda Challenge</title>
+<style>
+body {
+  font-family:'Inter',sans-serif;
+  background:#e9d7cc;
+  margin:0;
+  color:#2b1208;
+}
+header {
+  background:#2b1208;
+  color:#fff6f2;
+  padding:20px;
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+}
+main {
+  max-width:800px;
+  margin:30px auto;
+  padding:20px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+a.back {
+  display:inline-block;
+  margin-bottom:15px;
+  text-decoration:none;
+  color:#2b1208;
+  font-weight:600;
+}
+h2{margin-top:0;color:#4a2a19}
+.calendar {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+  text-align:center;
+  margin-top:20px;
+}
+.day {
+  padding:10px;
+  border-radius:8px;
+  background:#f5ebe4;
+  position:relative;
+}
+.today {
+  background:#ffd8b1;
+  font-weight:600;
+  cursor:pointer;
+}
+.completed {
+  background:#a7e5a1 !important;
+  color:#1f4b1f;
+}
+button {
+  margin-top:10px;
+  padding:8px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#4a2a19;
+  color:white;
+  font-weight:600;
+}
+button:disabled {
+  background:#aaa;
+  cursor:not-allowed;
+}
+/* Tooltip styling */
+.tooltip {
+  position:absolute;
+  bottom:120%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#2b1208;
+  color:#fff6f2;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:13px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.2s;
+}
+.day:hover .tooltip {
+  opacity:1;
+}
+</style>
+</head>
+<body>
+<header id="challenge-header">No Soda Month</header>
+<main>
+<a href="index.html" class="back">← Back to Challenges</a>
+<h2>Primary Goal</h2>
+<p>Improve Blood Glucose Stability and reduce calorie intake from liquid sugars.</p>
+
+<h3>Simple Plan</h3>
+<ul>
+<li>Track each day you avoid soda (checklist or calendar).</li>
+<li>Replace with water, infused water, or unsweetened tea.</li>
+<li>Log cravings and strategies that helped you resist.</li>
+</ul>
+
+<h3>Your Progress</h3>
+<div id="calendar" class="calendar"></div>
+<div id="message" style="margin-top:20px;font-weight:600;"></div>
+</main>
+
+<script>
+function generateCalendar() {
+  const calendar = document.getElementById("calendar");
+  const now = new Date();
+  // Convert to Indian Standard Time
+  const indiaTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+
+  const monthNames = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  // Set header text
+  document.getElementById("challenge-header").textContent = "No Soda " + monthNames[indiaTime.getMonth()];
+
+  const year = indiaTime.getFullYear();
+  const month = indiaTime.getMonth();
+
+  // Get first and last day of month
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  calendar.innerHTML = "";
+
+  // Blank cells before first day
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    calendar.appendChild(empty);
+  }
+
+  // Create each date cell
+  for (let day = 1; day <= lastDate; day++) {
+    const cell = document.createElement("div");
+    cell.classList.add("day");
+    cell.textContent = day;
+
+    if (day === indiaTime.getDate()) {
+      cell.classList.add("today");
+      const button = document.createElement("button");
+      button.textContent = "Mark as Completed";
+      button.disabled = true;
+
+      const tooltip = document.createElement("div");
+      tooltip.classList.add("tooltip");
+
+      const currentHour = indiaTime.getHours();
+
+      // Enable after 7 PM IST
+      if (currentHour >= 19) {
+        button.disabled = false;
+        tooltip.textContent = "Click to mark today’s challenge!";
+      } else {
+        tooltip.textContent = "You can mark today’s challenge after 7 PM IST";
+      }
+
+      cell.appendChild(document.createElement("br"));
+      cell.appendChild(button);
+      cell.appendChild(tooltip);
+
+      button.addEventListener("click", () => {
+        cell.classList.add("completed");
+        button.disabled = true;
+        tooltip.textContent = "✅ Completed!";
+        document.getElementById("message").textContent =
+          "✅ You’ve completed today’s No Soda challenge!";
+      });
+    }
+
+    calendar.appendChild(cell);
+  }
+}
+
+generateCalendar();
+</script>
+</body>
+</html>

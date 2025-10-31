@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10k Step Challenge</title>
+<style>
+body {
+  font-family:'Inter',sans-serif;
+  background:#e9d7cc;
+  margin:0;
+  color:#2b1208;
+  overflow-x:hidden;
+}
+header {
+  background:#2b1208;
+  color:#fff6f2;
+  padding:20px;
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  position:relative;
+}
+main {
+  max-width:800px;
+  margin:30px auto;
+  padding:20px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+a.back {
+  display:inline-block;
+  margin-bottom:15px;
+  text-decoration:none;
+  color:#2b1208;
+  font-weight:600;
+}
+h2 {margin-top:0;color:#4a2a19;}
+input[type="number"] {
+  width:100%;
+  padding:10px;
+  font-size:16px;
+  border:2px solid #4a2a19;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+button {
+  background:#4a2a19;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  font-size:16px;
+  border-radius:10px;
+  cursor:pointer;
+}
+button:hover { background:#2b1208; }
+#result {
+  margin-top:15px;
+  font-size:18px;
+  font-weight:600;
+}
+#streak {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%) scale(0);
+  font-size:100px;
+  opacity:0;
+  transition:all 1s ease-in-out;
+  z-index:999;
+}
+#streak.active {
+  opacity:1;
+  transform:translate(-50%, -50%) scale(1.2);
+}
+#streak.small {
+  top:20px;
+  right:20px;
+  left:auto;
+  transform:translate(0,0) scale(0.4);
+  font-size:60px;
+  transition:all 0.8s ease-in-out;
+}
+#streakText {
+  position:fixed;
+  top:35px;
+  right:80px;
+  font-size:16px;
+  font-weight:700;
+  color:#fff6f2;
+  background:#4a2a19;
+  padding:4px 10px;
+  border-radius:8px;
+  display:none;
+}
+</style>
+</head>
+<body>
+<header>10k Step Challenge</header>
+<main>
+<a href="index.html" class="back">← Back to Challenges</a>
+<h2>Primary Goal</h2>
+<p>Boost Insulin Sensitivity and enhance cardiovascular health through consistent movement.</p>
+
+<h3>Simple Plan</h3>
+<ul>
+<li>Aim for a daily step target (use phone or wearable).</li>
+<li>Take short walks after meals to improve glucose response.</li>
+<li>Record daily step counts and weekly averages.</li>
+</ul>
+
+<hr>
+<h3>Enter Your Steps Today</h3>
+<input type="number" id="steps" placeholder="Enter number of steps" />
+<button onclick="calculateCalories()">Calculate</button>
+<div id="result"></div>
+</main>
+
+<div id="streak">🔥</div>
+<div id="streakText">1 Day Streak</div>
+
+<script>
+function calculateCalories() {
+  const steps = parseInt(document.getElementById('steps').value);
+  const result = document.getElementById('result');
+  const streak = document.getElementById('streak');
+  const streakText = document.getElementById('streakText');
+
+  if (isNaN(steps) || steps <= 0) {
+    result.textContent = "Please enter a valid step count!";
+    return;
+  }
+
+  // average burn rate: 0.04 kcal per step (varies by person)
+  const calories = (steps * 0.04).toFixed(1);
+  result.textContent = `You burned approximately ${calories} calories today.`;
+
+  if (steps >= 10000) {
+    // show and animate streak
+    streak.classList.add('active');
+    setTimeout(() => {
+      streak.classList.remove('active');
+      streak.classList.add('small');
+      streakText.style.display = "inline-block";
+    }, 1200);
+  }
+}
+</script>
+</body>
+</html>

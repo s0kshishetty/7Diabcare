@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diabetes Monthly Challenges</title>
+  <style>
+    :root{
+      --darkest-brown: #2b1208;
+      --dark-brown: #4a2a19;
+      --mid-brown: #7b4f3d;
+      --light-brown: #e9d7cc;
+      --accent: #fff6f2;
+      --card-radius: 14px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--light-brown);
+      color: #2b1208;
+    }
+
+    .header {
+      background-color: var(--darkest-brown);
+      color: var(--accent);
+      padding: 25px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    .header-title {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      flex: 1;
+    }
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .icon-btn {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 22px;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+    .icon-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .icon-btn::after {
+      content: attr(title);
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark-brown);
+      color: var(--accent);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover::after {
+      opacity: 1;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--mid-brown), #6a3f30);
+      color: var(--accent);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    .card .title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card .subtitle {
+      background-color: var(--dark-brown);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+  <div class="header-title">Diabetes Monthly Challenges</div>
+
+<div class="icons">
+<a href="index.html" class="icon-btn" title="Home">🏠</a>
+      <a href="diabetes.html" class="icon-btn" title="Menu">☰</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <a href="no-soda.html" class="card">
+      <div class="title">1. No Soda October</div>
+      <div class="subtitle">Primary goal</div>
+      <p>Improve Blood Glucose Stability and reduce calorie intake from liquid sugars.</p>
+    </a>
+
+    <a href="10k-step.html" class="card">
+      <div class="title">2. 10k Step Challenge</div>
+      <div class="subtitle">Primary goal</div>
+      <p>Boost Insulin Sensitivity and enhance cardiovascular health through consistent movement.</p>
+    </a>
+
+    <a href="label-reading.html" class="card">
+      <div class="title">3. 7-Day Label Reading Challenge</div>
+      <div class="subtitle">Goal</div>
+      <p>Enhance Nutritional Awareness by accurately identifying carbs and added sugars in food.</p>
+    </a>
+
+    <a href="tarot.html" class="card">
+  <div class="title">12. Know Your Diabetes 🔮</div>
+  <div class="subtitle">Goal</div>
+  <p>Learn one new fact about diabetes every day through interactive tarot-style reveal cards.  
+  Tap to uncover myths, facts, and tips for a healthier lifestyle.</p>
+</a>
+
+
+
+  </div>
+  <script>
+  // Auto-change month name based on Indian Standard Time (Pune)
+  const monthNames = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  // Get Indian time
+  const indiaTime = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+
+  // Find the title div for the No Soda challenge
+  const sodaTitle = document.querySelector(".card .title");
+
+  // Update text dynamically
+  if (sodaTitle) {
+    sodaTitle.textContent = "1. No Soda " + monthNames[indiaTime.getMonth()];
+  }
+</script>
+
+
+</body>
+</html>
